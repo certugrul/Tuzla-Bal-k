@@ -731,12 +731,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Handle browser Back / Forward history
   window.addEventListener('popstate', () => {
     siteNavHeader?.classList.remove('nav-hidden');
-    const hash = window.location.hash;
-    if (hash && hash.length > 1) {
-      const targetEl = document.querySelector(hash);
+    const rawHash = window.location.hash || '';
+    const cleanId = rawHash.slice(1).split('?')[0].split('&')[0].trim();
+    if (cleanId) {
+      const targetEl = document.getElementById(cleanId);
       if (targetEl) {
-        updateActiveNavLink(hash, true);
-        smoothGlideTo(targetEl, () => updateActiveNavLink(hash, false));
+        updateActiveNavLink('#' + cleanId, true);
+        smoothGlideTo(targetEl, () => updateActiveNavLink('#' + cleanId, false));
       }
     } else {
       updateActiveNavLink('hero', true);
@@ -902,9 +903,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Smooth glide to initial hash if loaded directly with #section
+  // Also strips trailing query params injected by Instagram/Facebook (e.g. #reservation?utm_source=ig...)
   if (window.location.hash && window.location.hash.length > 1) {
-    const initialHash = window.location.hash;
-    const initialEl = document.querySelector(initialHash);
+    const cleanId = window.location.hash.slice(1).split('?')[0].split('&')[0].trim();
+    const initialHash = cleanId ? '#' + cleanId : '';
+    const initialEl = cleanId ? document.getElementById(cleanId) : null;
     if (initialEl) {
       // Ensure target section reveal elements are visible immediately
       initialEl.querySelectorAll('.editorial-reveal').forEach(el => el.classList.add('is-revealed'));
