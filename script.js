@@ -494,20 +494,22 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.min(1200, Math.max(800, Math.round(720 + Math.sqrt(absDist) * 8)));
   }
 
-  // Core smooth scroll executor
-  function smoothGlideTo(targetY, onComplete) {
+  // Core smooth scroll executor (supports both numeric Y and live DOM Element)
+  function smoothGlideTo(targetOrY, onComplete) {
+    const getDestY = () => (targetOrY instanceof Element ? calculateTargetY(targetOrY) : targetOrY);
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
-      window.scrollTo(0, targetY);
+      window.scrollTo(0, getDestY());
       if (onComplete) onComplete();
       return;
     }
 
     const startY = window.scrollY;
-    const distance = targetY - startY;
+    const initialTargetY = getDestY();
+    const initialDistance = initialTargetY - startY;
 
-    if (Math.abs(distance) < 2) {
-      window.scrollTo(0, targetY);
+    if (Math.abs(initialDistance) < 2) {
+      window.scrollTo(0, initialTargetY);
       if (onComplete) onComplete();
       return;
     }
@@ -515,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelProgrammaticScroll();
     isProgrammaticScrolling = true;
 
-    const duration = calculateGlideDuration(distance);
+    const duration = calculateGlideDuration(initialDistance);
     let startTime = null;
 
     function animationLoop(timestamp) {
@@ -526,13 +528,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const progress = Math.min(elapsed / duration, 1);
       const easedProgress = easeInOutQuart(progress);
 
-      const nextScrollY = Math.round(startY + (distance * easedProgress));
+      // Recalculate destination dynamically in case lazy images/fonts shift layout mid-scroll
+      const liveTargetY = getDestY();
+      const nextScrollY = Math.round(startY + ((liveTargetY - startY) * easedProgress));
       window.scrollTo(0, nextScrollY);
 
       if (progress < 1) {
         activeScrollAnimId = requestAnimationFrame(animationLoop);
       } else {
-        window.scrollTo(0, targetY);
+        window.scrollTo(0, getDestY());
         activeScrollAnimId = null;
         isProgrammaticScrolling = false;
         if (onComplete) onComplete();
@@ -700,17 +704,20 @@ document.addEventListener('DOMContentLoaded', () => {
     lastDownScrollTime = 0;
     siteNavHeader?.classList.remove('nav-hidden');
 
-    const targetY = calculateTargetY(targetEl);
-
     // Update URL hash without instant jumping
     if (window.history && window.history.pushState) {
       window.history.pushState(null, '', href);
     }
 
+    // Ensure target section elements are revealed
+    if (targetEl) {
+      targetEl.querySelectorAll('.editorial-reveal').forEach(el => el.classList.add('is-revealed'));
+    }
+
     // Immediately start gliding active indicator towards destination
     updateActiveNavLink(href, true);
 
-    smoothGlideTo(targetY, () => {
+    smoothGlideTo(targetEl || 0, () => {
       // Re-affirm destination when glide finishes
       siteNavHeader?.classList.remove('nav-hidden');
       updateActiveNavLink(href, false);
@@ -728,9 +735,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hash && hash.length > 1) {
       const targetEl = document.querySelector(hash);
       if (targetEl) {
-        const targetY = calculateTargetY(targetEl);
         updateActiveNavLink(hash, true);
-        smoothGlideTo(targetY, () => updateActiveNavLink(hash, false));
+        smoothGlideTo(targetEl, () => updateActiveNavLink(hash, false));
       }
     } else {
       updateActiveNavLink('hero', true);
@@ -897,14 +903,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Smooth glide to initial hash if loaded directly with #section
   if (window.location.hash && window.location.hash.length > 1) {
-    setTimeout(() => {
-      const initialEl = document.querySelector(window.location.hash);
-      if (initialEl) {
-        const initialY = calculateTargetY(initialEl);
-        updateActiveNavLink(window.location.hash, true);
-        smoothGlideTo(initialY, () => updateActiveNavLink(window.location.hash, false));
+    const initialHash = window.location.hash;
+    const initialEl = document.querySelector(initialHash);
+    if (initialEl) {
+      // Ensure target section reveal elements are visible immediately
+      initialEl.querySelectorAll('.editorial-reveal').forEach(el => el.classList.add('is-revealed'));
+
+      let userInteractedBeforeLoad = false;
+      const markUserInteraction = () => { userInteractedBeforeLoad = true; };
+      ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(ev => {
+        window.addEventListener(ev, markUserInteraction, { once: true, passive: true });
+      });
+
+      const alignToInitialHash = (animate) => {
+        if (userInteractedBeforeLoad) return;
+        updateActiveNavLink(initialHash, animate);
+        if (animate) {
+          smoothGlideTo(initialEl, () => updateActiveNavLink(initialHash, false));
+        } else {
+          window.scrollTo(0, calculateTargetY(initialEl));
+          updateActiveNavLink(initialHash, false);
+        }
+      };
+
+      // Initial glide after menu & DOM render
+      setTimeout(() => alignToInitialHash(true), 180);
+
+      // Re-align after all images and fonts finish loading (prevents layout shift offset)
+      if (document.readyState === 'complete') {
+        setTimeout(() => alignToInitialHash(false), 350);
+      } else {
+        window.addEventListener('load', () => {
+          setTimeout(() => alignToInitialHash(false), 100);
+        }, { once: true });
       }
-    }, 120);
+    }
   }
 
   // Telefon Numarası Doğrulama ve Formatlama (05XXXXXXXXX)
