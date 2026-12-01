@@ -912,6 +912,13 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // /rezervasyon ve /reservation kısayol yönlendirmesi (Instagram/Google bio linkleri için)
+  if (pathname === '/rezervasyon' || pathname === '/rezervasyon/' || pathname === '/reservation' || pathname === '/reservation/') {
+    res.writeHead(302, { 'Location': '/#reservation' });
+    res.end();
+    return;
+  }
+
   // Gel-Al Menu App görsellerini menu-app/images/ klasöründen ortak sunma
   if (pathname.startsWith('/gelal-menu-app/images/')) {
     const subPath = pathname.replace('/gelal-menu-app/images/', '');
