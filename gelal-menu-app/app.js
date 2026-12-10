@@ -12,7 +12,35 @@
 
   const GELAL_DISCOUNT_RATE = 0.20; // %20 Gel-Al İndirimi
 
-  // Gel-Al için kendi özel menü kütüphanesi (gelal-menu-data.js)
+  function mapGelAlItems(list) {
+    return (Array.isArray(list) ? list : []).map(item => {
+      if (item.fixedPrice) {
+        return {
+          ...item,
+          originalPrice: Array.isArray(item.strikePrices) && item.strikePrices.length ? item.strikePrices[0] : null,
+          strikePrices: item.strikePrices || [],
+          gelalPrice: item.price,
+          isSignature: Boolean(item.isSignature || item.is_signature),
+          is_signature: Boolean(item.isSignature || item.is_signature),
+          cleanPairing: ''
+        };
+      }
+      const orig = (item.price !== null && item.price !== undefined && item.price > 0) ? item.price : null;
+      const discounted = orig !== null ? Math.round(orig * (1 - GELAL_DISCOUNT_RATE)) : null;
+      const isSig = Boolean(item.isSignature || item.is_signature);
+      return {
+        ...item,
+        originalPrice: orig,
+        strikePrices: orig !== null ? [orig] : [],
+        gelalPrice: discounted,
+        isSignature: isSig,
+        is_signature: isSig,
+        cleanPairing: ''
+      };
+    });
+  }
+
+  // Fallback olarak yerel script verisi; açılışta canlı DB'den (/api/gelal-menu) güncellenir
   const rawItems = (typeof window !== 'undefined' && Array.isArray(window.GELAL_ITEMS))
     ? window.GELAL_ITEMS
     : [];
@@ -21,32 +49,27 @@
     ? window.GELAL_CATEGORIES
     : {};
 
-  // Excel fiyatlarına Gel-Al'a özel %20 indirim uygula (Yılbaşı Özel paketleri sabit özel fiyatlıdır)
-  const gelalItems = rawItems.map(item => {
-    if (item.fixedPrice) {
-      return {
-        ...item,
-        originalPrice: Array.isArray(item.strikePrices) && item.strikePrices.length ? item.strikePrices[0] : null,
-        strikePrices: item.strikePrices || [],
-        gelalPrice: item.price,
-        isSignature: Boolean(item.isSignature || item.is_signature),
-        is_signature: Boolean(item.isSignature || item.is_signature),
-        cleanPairing: ''
-      };
-    }
-    const orig = (item.price !== null && item.price !== undefined && item.price > 0) ? item.price : null;
-    const discounted = orig !== null ? Math.round(orig * (1 - GELAL_DISCOUNT_RATE)) : null;
-    const isSig = Boolean(item.isSignature || item.is_signature);
-    return {
-      ...item,
-      originalPrice: orig,
-      strikePrices: orig !== null ? [orig] : [],
-      gelalPrice: discounted,
-      isSignature: isSig,
-      is_signature: isSig,
-      cleanPairing: ''
-    };
-  });
+  const gelalItems = mapGelAlItems(rawItems);
+
+  // Canlı Veritabanından (/api/gelal-menu) güncel ürün, fiyat ve açıklamaları çek
+  async function syncGelAlFromDatabase() {
+    try {
+      const res = await fetch('/api/gelal-menu', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.items) && data.items.length > 0) {
+        state.items = mapGelAlItems(data.items);
+        if (data.categories && Object.keys(data.categories).length > 0) {
+          state.categories = data.categories;
+        }
+        renderTopCategories();
+        renderCategoryPills();
+        if (state.selectedCategory || state.searchQuery.trim()) {
+          renderDishes(false);
+        }
+      }
+    } catch (_) {}
+  }
 
   // Application State
   const state = {
@@ -151,8 +174,67 @@
     setupEventListeners();
     setupModalGestures();
     setupScrollHeader();
+    setupCategorySwipe();
     initSnowfall();
     setupNewYearPopup();
+    syncGelAlFromDatabase();
+  }
+
+  // Mobilde kategori içindeyken sağa/sola parmak kaydırma (swipe) ile kategoriler arası geçiş
+  function setupCategorySwipe() {
+    if (!appMain) return;
+    let startX = 0;
+    let startY = 0;
+    let isTracking = false;
+
+    const swipeOrder = [
+      'all',
+      'yilbasi-ozel',
+      'ekmek-arasi',
+      'menuler',
+      'mezeler',
+      'ara-sicaklar',
+      'baliklar',
+      'etler',
+      'salatalar',
+      'tatlilar',
+      'mesrubatlar'
+    ];
+
+    appMain.addEventListener('touchstart', (e) => {
+      if (!state.selectedCategory || document.body.classList.contains('modal-open')) return;
+      if (e.touches.length !== 1) return;
+      // Kategori çubuğu üzerinde dokunulduysa onun kendi yatay kaydırmasına izin ver
+      if (e.target.closest('.category-nav-wrapper')) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isTracking = true;
+    }, { passive: true });
+
+    appMain.addEventListener('touchend', (e) => {
+      if (!isTracking || !state.selectedCategory || document.body.classList.contains('modal-open')) {
+        isTracking = false;
+        return;
+      }
+      isTracking = false;
+      const touch = e.changedTouches[0];
+      if (!touch) return;
+
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+
+      // Yatay kaydırma belirginse (en az 55px ve dikey hareketin 1.4 katından fazlaysa)
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        const currentIdx = swipeOrder.indexOf(state.selectedCategory);
+        if (currentIdx === -1) return;
+        const nextIdx = dx < 0
+          ? Math.min(swipeOrder.length - 1, currentIdx + 1)
+          : Math.max(0, currentIdx - 1);
+        if (nextIdx !== currentIdx) {
+          selectCategory(swipeOrder[nextIdx]);
+        }
+      }
+    }, { passive: true });
   }
 
   // Yılbaşı Özel Pop-up Yönetimi
@@ -163,15 +245,25 @@
     const openBtn = document.getElementById('openNyPopupBtn');
     if (!backdrop) return;
 
+    let savedScrollY = 0;
+
     function openPopup() {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.classList.add('modal-open', 'ny-popup-open');
       backdrop.classList.add('active');
-      document.body.classList.add('modal-open');
     }
 
     function closePopup() {
       backdrop.classList.remove('active');
-      document.body.classList.remove('modal-open');
+      document.body.classList.remove('modal-open', 'ny-popup-open');
+      document.body.style.top = '';
+      window.scrollTo(0, savedScrollY);
     }
+
+    backdrop.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+    }, { passive: false });
 
     if (closeBtn) closeBtn.addEventListener('click', closePopup);
     if (openBtn) openBtn.addEventListener('click', openPopup);
@@ -437,7 +529,7 @@
     ];
 
     if (state.selectedCategory === 'all' && !state.searchQuery.trim()) {
-      filtered.sort((a, b) => {
+      return filtered.sort((a, b) => {
         const orderA = categoryOrder.indexOf(a.category);
         const orderB = categoryOrder.indexOf(b.category);
         const rankA = orderA === -1 ? 999 : orderA;

@@ -167,6 +167,28 @@ async function initDatabase() {
         }
       }
 
+      // Gel-Al Menü Veritabanını Tohumla (menu_store id = 2)
+      const gelalDataPath = path.join(__dirname, 'gelal-menu-app', 'gelal-menu-data.js');
+      if (fs.existsSync(gelalDataPath)) {
+        try {
+          const gelalContent = fs.readFileSync(gelalDataPath, 'utf8');
+          const gCatMatch = gelalContent.match(/window\.GELAL_CATEGORIES\s*=\s*(\{[\s\S]*?\});/);
+          const gItemsMatch = gelalContent.match(/window\.GELAL_ITEMS\s*=\s*(\[[\s\S]*?\]);/);
+          if (gCatMatch && gItemsMatch) {
+            const [gelalRows] = await pool.query('SELECT id FROM menu_store WHERE id = 2');
+            if (gelalRows.length === 0) {
+              await pool.query(
+                'INSERT INTO menu_store (id, categories, items) VALUES (2, ?, ?)',
+                [gCatMatch[1], gItemsMatch[1]]
+              );
+              console.log(`[DB] Gel-Al menü verileri MySQL menu_store (id=2) tablosuna aktarıldı (${JSON.parse(gItemsMatch[1]).length} ürün).`);
+            }
+          }
+        } catch (e) {
+          console.error('[DB] Gel-Al tohumlama hatası:', e.message);
+        }
+      }
+
       // İlk tohumlama veya Çift Yönlü Senkronizasyon (Hydration)
       const [rows] = await pool.query('SELECT COUNT(*) as count FROM reservations');
       if (rows[0].count === 0 && fs.existsSync(RESERVATIONS_FILE)) {
@@ -446,6 +468,60 @@ async function saveMenuStore(categories, items) {
   } catch (_) {}
 }
 
+// Gel-Al Menü Veritabanını Oku (MySQL menu_store id = 2 / Fallback JSON)
+async function getGelAlMenuStore() {
+  if (isDbReady && pool) {
+    try {
+      const [rows] = await pool.query('SELECT categories, items FROM menu_store WHERE id = 2');
+      if (rows.length > 0 && rows[0].items) {
+        return {
+          categories: JSON.parse(rows[0].categories || '{}'),
+          items: JSON.parse(rows[0].items || '[]')
+        };
+      }
+    } catch (e) {
+      console.error('[DB] MySQL Gel-Al menü okuma hatası:', e.message);
+    }
+  }
+
+  try {
+    const gelalPath = path.join(__dirname, 'gelal-menu-app', 'gelal-menu-data.js');
+    if (fs.existsSync(gelalPath)) {
+      const content = fs.readFileSync(gelalPath, 'utf8');
+      const catMatch = content.match(/window\.GELAL_CATEGORIES\s*=\s*(\{[\s\S]*?\});/);
+      const itemsMatch = content.match(/window\.GELAL_ITEMS\s*=\s*(\[[\s\S]*?\]);/);
+      return {
+        categories: catMatch ? JSON.parse(catMatch[1]) : {},
+        items: itemsMatch ? JSON.parse(itemsMatch[1]) : []
+      };
+    }
+  } catch (_) {}
+  return { categories: {}, items: [] };
+}
+
+// Gel-Al Menü Veritabanını Kaydet (MySQL menu_store id = 2 + Disk senkronizasyonu)
+async function saveGelAlMenuStore(categories, items) {
+  const catStr = JSON.stringify(categories || {}, null, 2);
+  const itemsStr = JSON.stringify(items || [], null, 2);
+
+  if (isDbReady && pool) {
+    try {
+      await pool.query(
+        'INSERT INTO menu_store (id, categories, items) VALUES (2, ?, ?) ON DUPLICATE KEY UPDATE categories = VALUES(categories), items = VALUES(items)',
+        [catStr, itemsStr]
+      );
+    } catch (e) {
+      console.error('[DB] MySQL Gel-Al menü yazma hatası:', e.message);
+    }
+  }
+
+  try {
+    const gelalPath = path.join(__dirname, 'gelal-menu-app', 'gelal-menu-data.js');
+    const jsOut = `/**\n * Tuzla Balık Soyak - Gel-Al Özel Menü Verisi (DB Senkronize)\n */\nwindow.GELAL_CATEGORIES = ${catStr};\n\nwindow.GELAL_ITEMS = ${itemsStr};\n`;
+    fs.writeFileSync(gelalPath, jsOut, 'utf8');
+  } catch (_) {}
+}
+
 // Kullanıcı Doğrulama (Login)
 async function verifyUser(username, password) {
   const hash = hashPassword(password);
@@ -515,6 +591,8 @@ module.exports = {
   saveSettings,
   getMenuStore,
   saveMenuStore,
+  getGelAlMenuStore,
+  saveGelAlMenuStore,
   verifyUser,
   changePassword,
   hashPassword,

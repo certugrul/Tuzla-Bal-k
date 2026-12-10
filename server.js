@@ -281,6 +281,45 @@ const server = http.createServer(async (req, res) => {
   }
 
   // ==========================================
+  // 2.0.1 GEL-AL MENÜ API (/api/gelal-menu) — DOĞRUDAN DB'DEN OKUR & YAZAR
+  // ==========================================
+  if (pathname === '/api/gelal-menu') {
+    if (req.method === 'GET') {
+      try {
+        const store = await db.getGelAlMenuStore();
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
+        });
+        res.end(JSON.stringify(store));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Gel-Al menüsü okunamadı', details: err.message }));
+      }
+      return;
+    }
+
+    if (req.method === 'POST') {
+      try {
+        const { items, categories } = await readJsonBody(req);
+        if (!Array.isArray(items)) {
+          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ error: 'items dizisi zorunludur' }));
+          return;
+        }
+        const current = await db.getGelAlMenuStore();
+        await db.saveGelAlMenuStore(categories || current.categories, items);
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: true, count: items.length, message: 'Gel-Al menüsü veritabanına kaydedildi' }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: 'Gel-Al menüsü kaydedilemedi', details: err.message }));
+      }
+      return;
+    }
+  }
+
+  // ==========================================
   // 2.1 GÖRSEL YÜKLEME VE GALERİ API
   // ==========================================
   if (pathname === '/api/upload-image' && req.method === 'POST') {

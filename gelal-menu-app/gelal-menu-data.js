@@ -218,7 +218,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 1300,
-    "description": "",
+    "description": "2 Adet Izgara Çipura + Double Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -231,7 +231,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 1300,
-    "description": "",
+    "description": "2 Adet Izgara Levrek + Double Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -244,7 +244,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2500,
-    "description": "",
+    "description": "3 Adet Çipura (400 gr) + Kalamar Tava (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -257,7 +257,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2500,
-    "description": "",
+    "description": "3 Adet Izgara Deniz Levrek (400 gr) + Kalamar Tava (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -270,7 +270,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2100,
-    "description": "",
+    "description": "Hamsi Tava (1 kg) + Kalamar Tava (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -283,7 +283,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2100,
-    "description": "",
+    "description": "Sardalya Tava (1 kg) + Kalamar Tava (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -296,7 +296,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 3500,
-    "description": "",
+    "description": "3 Adet Somon Dilim (300-350 gr) + Kalamar Tava (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -309,7 +309,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 475,
-    "description": "",
+    "description": "Yarım Ekmek Arası Hamsi (İsteğe göre soğan) + Turşu + Limon + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -322,7 +322,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 475,
-    "description": "",
+    "description": "Yarım Ekmek Arası Sardalya (İsteğe göre soğan) + Turşu + Limon + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -335,7 +335,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 575,
-    "description": "",
+    "description": "Izgara Deniz Çipura (400-500 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -348,7 +348,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 575,
-    "description": "",
+    "description": "Izgara Deniz Levrek (400-500 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -361,7 +361,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 625,
-    "description": "",
+    "description": "Izgara Köfte (200 gr) + Patates Kızartması + Köz Domates + Köz Biber + Sumaklı Soğan + Ekmek + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -374,7 +374,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 850,
-    "description": "",
+    "description": "Izgara Somon (300-350 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (33 cl)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -387,7 +387,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 550,
-    "description": "",
+    "description": "Hamsi Tava (400 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -400,7 +400,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 550,
-    "description": "",
+    "description": "Sardalya Tava (400 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -413,7 +413,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 1300,
-    "description": "",
+    "description": "Hamsi Tava (1 kg) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -426,7 +426,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 1300,
-    "description": "",
+    "description": "Sardalya Tava (1 kg) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -439,7 +439,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 775,
-    "description": "",
+    "description": "Izgara Somon (300-350 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Kutu İçecek",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -452,7 +452,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 3800,
-    "description": "",
+    "description": "4 Adet Çipura + Kalamar Tava (200 gr) + Tereyağlı Karides (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Tahin Helvası (4 Dilim) + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -465,7 +465,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2900,
-    "description": "",
+    "description": "Hamsi Tava (1 kg) + Kalamar Tava (200 gr) + Tereyağlı Karides (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) (4 Kişilik) + Ekmek + Tahin Helvası (4 Dilim) + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -478,7 +478,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 3800,
-    "description": "",
+    "description": "4 Adet Izgara Deniz Levrek + Kalamar Tava (200 gr) + Tereyağlı Karides (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Tahin Helvası (4 Dilim) + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -491,7 +491,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 2900,
-    "description": "",
+    "description": "Sardalya Tava (1 kg) + Kalamar Tava (200 gr) + Tereyağlı Karides (200 gr) + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) (4 Kişilik) + Ekmek + Tahin Helvası (4 Dilim) + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -504,7 +504,7 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 4900,
-    "description": "",
+    "description": "4 Adet Somon Dilim (300-350 gr) + Kalamar Tava (200 gr) + Tereyağlı Karides + Mevsim Salata + Garnitür (Kırmızı soğan, roka, limon) + Ekmek + Tahin Helvası (4 Dilim) + İçecek (1 Lt)",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
