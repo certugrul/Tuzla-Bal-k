@@ -3,6 +3,10 @@
  * Excel listesinden birebir, sade ve düzenli ürün isimleriyle oluşturulmuştur.
  */
 window.GELAL_CATEGORIES = {
+  "yilbasi-ozel": {
+    "name": "Yılbaşı Özel",
+    "icon": "fa-regular fa-snowflake"
+  },
   "ekmek-arasi": {
     "name": "Ekmek Arası",
     "icon": "fa-solid fa-bread-slice"
@@ -10,10 +14,6 @@ window.GELAL_CATEGORIES = {
   "menuler": {
     "name": "Ekonomik & Aile Menüleri",
     "icon": "fa-solid fa-box-open"
-  },
-  "porsiyonlar": {
-    "name": "Izgara & Tava Porsiyonlar",
-    "icon": "fa-solid fa-fire-flame-curved"
   },
   "mezeler": {
     "name": "Soğuk Mezeler",
@@ -24,7 +24,7 @@ window.GELAL_CATEGORIES = {
     "icon": "fa-solid fa-fire-burner"
   },
   "baliklar": {
-    "name": "Mevsim Balıkları (Kg)",
+    "name": "Balıklar",
     "icon": "fa-solid fa-fish-fins"
   },
   "etler": {
@@ -46,6 +46,66 @@ window.GELAL_CATEGORIES = {
 };
 
 window.GELAL_ITEMS = [
+  {
+    "id": "GA_NY_1",
+    "code": "NY01",
+    "name": "1. Menü — Seçtiğiniz 4 Meze",
+    "category": "yilbasi-ozel",
+    "rawCategory": "YILBAŞI ÖZEL",
+    "unit": "ADET",
+    "price": 790,
+    "strikePrices": [
+      1050,
+      840
+    ],
+    "fixedPrice": true,
+    "badge": "Yılbaşı Özel",
+    "description": "Seçtiğiniz 4 çeşit günlük taze Ege mezesi ile yılbaşı sofranıza özel Gel-Al paketi.",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "GA_NY_2",
+    "code": "NY02",
+    "name": "2. Menü — Seçtiğiniz 4 Meze + 2 Ara Sıcak",
+    "category": "yilbasi-ozel",
+    "rawCategory": "YILBAŞI ÖZEL",
+    "unit": "ADET",
+    "price": 2150,
+    "strikePrices": [
+      2850,
+      2300
+    ],
+    "fixedPrice": true,
+    "badge": "Yılbaşı Özel",
+    "description": "Seçtiğiniz 4 çeşit meze ve 2 çeşit sıcak ara lezzet ile yılbaşı sofranıza özel Gel-Al paketi.",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "GA_NY_3",
+    "code": "NY03",
+    "name": "3. Menü — Seçtiğiniz 4 Meze + 2 Ara Sıcak + 2 Ana Yemek",
+    "category": "yilbasi-ozel",
+    "rawCategory": "YILBAŞI ÖZEL",
+    "unit": "ADET",
+    "price": 3300,
+    "strikePrices": [
+      4400,
+      3500
+    ],
+    "fixedPrice": true,
+    "badge": "Yılbaşı Özel",
+    "description": "Seçtiğiniz 4 çeşit meze, 2 çeşit ara sıcak ve 2 ana yemek ile eksiksiz yılbaşı Gel-Al ziyafeti.",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": true,
+    "sortOrder": 3
+  },
   {
     "id": "GA_12",
     "code": "12",
@@ -444,227 +504,6 @@ window.GELAL_ITEMS = [
     "rawCategory": "MENU",
     "unit": "ADET",
     "price": 4900,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_29",
-    "code": "29",
-    "name": "Barbun Tava (300 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 900,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_25",
-    "code": "25",
-    "name": "Granyöz Lokum (250 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 875,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_37",
-    "code": "37",
-    "name": "Izgara Antrikot",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 1050,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_26",
-    "code": "26",
-    "name": "Izgara Deniz Çipura (400-500 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 425,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_24",
-    "code": "24",
-    "name": "Izgara Deniz Levrek (400-500 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 425,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_31",
-    "code": "31",
-    "name": "Izgara Köfte",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 500,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_34",
-    "code": "34",
-    "name": "Izgara Kuzu Pirzola",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 1100,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_32",
-    "code": "32",
-    "name": "Izgara Osmanlı Sucuk",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 475,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_27",
-    "code": "27",
-    "name": "Izgara Somon",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 750,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_38",
-    "code": "38",
-    "name": "Izgara Tavuk But Şiş",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 250,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_URK0708",
-    "code": "URK0708",
-    "name": "Karadeniz Usulü Hamsi (1 Kg)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 825,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_28",
-    "code": "28",
-    "name": "Karadeniz Usulü Hamsi Tava (400 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 425,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_URK0859",
-    "code": "URK0859",
-    "name": "Karadeniz Usulü Sardalya (1 Kg)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 825,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_30",
-    "code": "30",
-    "name": "Karadeniz Usulü Sardalya Tava (400 gr)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 425,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_39",
-    "code": "39",
-    "name": "Kaşarlı Köfte (Adet)",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 400,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_35",
-    "code": "35",
-    "name": "Kuzu Beyti Şiş",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 475,
-    "description": "",
-    "image": "",
-    "isLocalImage": false,
-    "isSignature": false
-  },
-  {
-    "id": "GA_36",
-    "code": "36",
-    "name": "Tereyağlı Bonfile",
-    "category": "porsiyonlar",
-    "rawCategory": "ONLİNE",
-    "unit": "ADET",
-    "price": 1050,
     "description": "",
     "image": "",
     "isLocalImage": false,
@@ -2491,6 +2330,19 @@ window.GELAL_ITEMS = [
     "isSignature": false
   },
   {
+    "id": "GA_29",
+    "code": "29",
+    "name": "Barbun Tava (300 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 900,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
     "id": "GA_URK0017",
     "code": "URK0017",
     "name": "Çipura",
@@ -2582,6 +2434,19 @@ window.GELAL_ITEMS = [
     "isSignature": false
   },
   {
+    "id": "GA_25",
+    "code": "25",
+    "name": "Granyöz Lokum (250 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 875,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
     "id": "GA_URK0022",
     "code": "URK0022",
     "name": "Granyöz Parça",
@@ -2603,6 +2468,45 @@ window.GELAL_ITEMS = [
     "unit": "KG",
     "price": 4000,
     "description": "Kg fiyatıdır. Günlük taze seçki.",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_26",
+    "code": "26",
+    "name": "Izgara Deniz Çipura (400-500 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 425,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_24",
+    "code": "24",
+    "name": "Izgara Deniz Levrek (400-500 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 425,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_27",
+    "code": "27",
+    "name": "Izgara Somon",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 750,
+    "description": "",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -2655,6 +2559,58 @@ window.GELAL_ITEMS = [
     "unit": "KG",
     "price": 4500,
     "description": "Kg fiyatıdır. Günlük taze seçki.",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_URK0708",
+    "code": "URK0708",
+    "name": "Karadeniz Usulü Hamsi (1 Kg)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 825,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_28",
+    "code": "28",
+    "name": "Karadeniz Usulü Hamsi Tava (400 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 425,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_URK0859",
+    "code": "URK0859",
+    "name": "Karadeniz Usulü Sardalya (1 Kg)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 825,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_30",
+    "code": "30",
+    "name": "Karadeniz Usulü Sardalya Tava (400 gr)",
+    "category": "baliklar",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 425,
+    "description": "",
     "image": "",
     "isLocalImage": false,
     "isSignature": false
@@ -3076,11 +3032,76 @@ window.GELAL_ITEMS = [
     "isSignature": false
   },
   {
-    "id": "GA_URK0429",
-    "code": "URK0429",
-    "name": "Kaşarlı Köfte (1 Adet)",
+    "id": "GA_37",
+    "code": "37",
+    "name": "Izgara Antrikot",
     "category": "etler",
-    "rawCategory": "ET",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 1050,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_31",
+    "code": "31",
+    "name": "Izgara Köfte",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 500,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_34",
+    "code": "34",
+    "name": "Izgara Kuzu Pirzola",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 1100,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_32",
+    "code": "32",
+    "name": "Izgara Osmanlı Sucuk",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 475,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_38",
+    "code": "38",
+    "name": "Izgara Tavuk But Şiş",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 250,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_39",
+    "code": "39",
+    "name": "Kaşarlı Köfte (Adet)",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
     "unit": "ADET",
     "price": 400,
     "description": "",
@@ -3102,11 +3123,11 @@ window.GELAL_ITEMS = [
     "isSignature": false
   },
   {
-    "id": "GA_URK0382",
-    "code": "URK0382",
-    "name": "Kuzu Beyti (1 Şiş)",
+    "id": "GA_35",
+    "code": "35",
+    "name": "Kuzu Beyti Şiş",
     "category": "etler",
-    "rawCategory": "ET",
+    "rawCategory": "ONLİNE",
     "unit": "ADET",
     "price": 475,
     "description": "",
@@ -3122,6 +3143,19 @@ window.GELAL_ITEMS = [
     "rawCategory": "ET",
     "unit": "ADET",
     "price": 250,
+    "description": "",
+    "image": "",
+    "isLocalImage": false,
+    "isSignature": false
+  },
+  {
+    "id": "GA_36",
+    "code": "36",
+    "name": "Tereyağlı Bonfile",
+    "category": "etler",
+    "rawCategory": "ONLİNE",
+    "unit": "ADET",
+    "price": 1050,
     "description": "",
     "image": "",
     "isLocalImage": false,

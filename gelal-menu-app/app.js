@@ -10,6 +10,8 @@
 (function () {
   'use strict';
 
+  const GELAL_DISCOUNT_RATE = 0.20; // %20 Gel-Al İndirimi
+
   // Gel-Al için kendi özel menü kütüphanesi (gelal-menu-data.js)
   const rawItems = (typeof window !== 'undefined' && Array.isArray(window.GELAL_ITEMS))
     ? window.GELAL_ITEMS
@@ -19,13 +21,27 @@
     ? window.GELAL_CATEGORIES
     : {};
 
-  // Doğrudan Excel'deki net Gel-Al fiyatlarını kullan
+  // Excel fiyatlarına Gel-Al'a özel %20 indirim uygula (Yılbaşı Özel paketleri sabit özel fiyatlıdır)
   const gelalItems = rawItems.map(item => {
-    const netPrice = (item.price !== null && item.price !== undefined && item.price > 0) ? item.price : null;
+    if (item.fixedPrice) {
+      return {
+        ...item,
+        originalPrice: Array.isArray(item.strikePrices) && item.strikePrices.length ? item.strikePrices[0] : null,
+        strikePrices: item.strikePrices || [],
+        gelalPrice: item.price,
+        isSignature: Boolean(item.isSignature || item.is_signature),
+        is_signature: Boolean(item.isSignature || item.is_signature),
+        cleanPairing: ''
+      };
+    }
+    const orig = (item.price !== null && item.price !== undefined && item.price > 0) ? item.price : null;
+    const discounted = orig !== null ? Math.round(orig * (1 - GELAL_DISCOUNT_RATE)) : null;
     const isSig = Boolean(item.isSignature || item.is_signature);
     return {
       ...item,
-      gelalPrice: netPrice,
+      originalPrice: orig,
+      strikePrices: orig !== null ? [orig] : [],
+      gelalPrice: discounted,
       isSignature: isSig,
       is_signature: isSig,
       cleanPairing: ''
@@ -135,6 +151,104 @@
     setupEventListeners();
     setupModalGestures();
     setupScrollHeader();
+    initSnowfall();
+    setupNewYearPopup();
+  }
+
+  // Yılbaşı Özel Pop-up Yönetimi
+  function setupNewYearPopup() {
+    const backdrop = document.getElementById('nyPopupBackdrop');
+    const closeBtn = document.getElementById('nyPopupCloseBtn');
+    const exploreBtn = document.getElementById('nyPopupExploreBtn');
+    const openBtn = document.getElementById('openNyPopupBtn');
+    if (!backdrop) return;
+
+    function openPopup() {
+      backdrop.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closePopup() {
+      backdrop.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    if (openBtn) openBtn.addEventListener('click', openPopup);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closePopup();
+    });
+
+    if (exploreBtn) {
+      exploreBtn.addEventListener('click', () => {
+        closePopup();
+        selectCategory('yilbasi-ozel');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('active')) closePopup();
+    });
+
+    // İlk açılışta yılbaşı özel pop-up'ını göster
+    setTimeout(openPopup, 350);
+  }
+
+  // Yılbaşı Kar Yağışı Animasyonu (Hafif, 60fps, dokunmayı engellemez)
+  function initSnowfall() {
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakeCount = width < 768 ? 55 : 95;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.6 + 0.9,
+      speedY: Math.random() * 0.95 + 0.45,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.55 + 0.3
+    }));
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, { passive: true });
+
+    let frame = 0;
+    function drawSnow() {
+      frame += 0.015;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.x += Math.sin(frame + f.phase) * 0.5 + f.drift;
+
+        if (f.y > height + 6) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 6) f.x = -6;
+        if (f.x < -6) f.x = width + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 245, ${f.opacity})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawSnow);
+    }
+
+    requestAnimationFrame(drawSnow);
   }
 
   // View Mode Switching
@@ -162,12 +276,12 @@
 
   // Top Categories Metadata (Gel-Al Kategorileri)
   const TOP_CATEGORY_META = [
+    { id: 'yilbasi-ozel', name: 'Yılbaşı Özel', image: 'yilbasi-kategori.svg', icon: 'fa-regular fa-snowflake' },
     { id: 'ekmek-arasi', name: 'Ekmek Arası', image: '../menu-app/images/arasicaklar/kalamartava.webp', icon: 'fa-solid fa-bread-slice' },
     { id: 'menuler', name: 'Ekonomik & Aile Menüleri', image: '../menu-app/images/balik_default.webp', icon: 'fa-solid fa-box-open' },
-    { id: 'porsiyonlar', name: 'Izgara & Tava Porsiyonlar', image: '../menu-app/images/arasicaklar/balikbeyti.webp', icon: 'fa-solid fa-fire-flame-curved' },
     { id: 'mezeler', name: 'Soğuk Mezeler', image: '../menu-app/images/mezeler/mezeler.webp', icon: 'fa-solid fa-seedling' },
     { id: 'ara-sicaklar', name: 'Ara Sıcaklar', image: '../menu-app/images/arasicaklar/kalamartava.webp', icon: 'fa-solid fa-fire-burner' },
-    { id: 'baliklar', name: 'Mevsim Balıkları (Kg)', image: '../menu-app/images/balik_default.webp', icon: 'fa-solid fa-fish-fins' },
+    { id: 'baliklar', name: 'Balıklar', image: '../menu-app/images/balik_default.webp', icon: 'fa-solid fa-fish-fins' },
     { id: 'etler', name: 'Et & Izgara', image: '../menu-app/images/etler_default.webp', icon: 'fa-solid fa-drumstick-bite' },
     { id: 'salatalar', name: 'Salatalar', image: '../menu-app/images/salata/roka.webp', icon: 'fa-solid fa-bowl-rice' },
     { id: 'tatlilar', name: 'Tatlılar', image: '../menu-app/images/tatli_default.webp', icon: 'fa-solid fa-cake-candles' },
@@ -185,7 +299,6 @@
           <div class="top-cat-visual">
             <img src="${cat.image}" alt="${cat.name}" class="top-cat-img" loading="eager" onerror="this.onerror=null; this.src='../menu-app/images/mezeler/mezeler.webp';">
             <div class="top-cat-overlay"></div>
-            <span class="top-cat-count-badge">${count} Çeşit</span>
           </div>
           <div class="top-cat-info">
             <div class="top-cat-icon"><i class="${cat.icon}"></i></div>
@@ -311,9 +424,9 @@
     }
 
     const categoryOrder = [
+      'yilbasi-ozel',
       'ekmek-arasi',
       'menuler',
-      'porsiyonlar',
       'mezeler',
       'ara-sicaklar',
       'baliklar',
@@ -330,12 +443,16 @@
         const rankA = orderA === -1 ? 999 : orderA;
         const rankB = orderB === -1 ? 999 : orderB;
         if (rankA !== rankB) return rankA - rankB;
+        if (a.sortOrder && b.sortOrder) return a.sortOrder - b.sortOrder;
         return (a.name || '').localeCompare(b.name || '', 'tr', { sensitivity: 'base' });
       });
     }
 
-    // Bütün kategorilerde A'dan Z'ye sıralama
-    return filtered.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr', { sensitivity: 'base' }));
+    // Yılbaşı Özel menülerinde 1-2-3 sırasını koru, diğer kategorilerde A'dan Z'ye sırala
+    return filtered.sort((a, b) => {
+      if (a.sortOrder && b.sortOrder) return a.sortOrder - b.sortOrder;
+      return (a.name || '').localeCompare(b.name || '', 'tr', { sensitivity: 'base' });
+    });
   }
 
   let infiniteScrollObserver = null;
@@ -364,7 +481,7 @@
     }
 
     if (chapterCount) {
-      chapterCount.textContent = `${filtered.length} Lezzet`;
+      chapterCount.textContent = `${filtered.length} Lezzet (%20 İndirimli)`;
     }
 
     if (filtered.length === 0) {
@@ -387,22 +504,28 @@
       const animDelay = idx < 8 ? Math.min(idx * 20, 160) : 0;
       const hasImg = hasDishImage(dish);
 
-      // Fiyat Alanı: Doğrudan Gel-Al Net Fiyatı (Kg ürünlerde / Kg ibaresiyle)
-      const formattedPrice = (dish.gelalPrice !== null && dish.gelalPrice !== undefined)
-        ? `${dish.gelalPrice.toLocaleString('tr-TR')} ₺${dish.unit === 'KG' ? ' / Kg' : ''}`
-        : null;
+      // Fiyat Alanı: Üzeri çizili normal fiyat(lar) + Gel-Al Fiyatı
+      const unitSuffix = dish.unit === 'KG' ? ' / Kg' : '';
+      const hasPrice = (dish.gelalPrice !== null && dish.gelalPrice !== undefined);
+      const strikesHtml = (dish.strikePrices || []).map(p =>
+        `<span class="original-price-strike"><s>${p.toLocaleString('tr-TR')} ₺</s></span>`
+      ).join('');
+      const badgeLabel = dish.fixedPrice
+        ? `<i class="fa-regular fa-snowflake"></i> Yılbaşı Özel`
+        : `<i class="fa-solid fa-tag"></i> Gel Al'a Özel %20`;
 
-      const priceHtml = formattedPrice ? `
+      const priceHtml = hasPrice ? `
         <div class="gelal-price-box">
           <div class="gelal-price-numbers">
-            <span class="gelal-discounted-price">${formattedPrice}</span>
+            ${strikesHtml}
+            <span class="gelal-discounted-price">${dish.gelalPrice.toLocaleString('tr-TR')} ₺${unitSuffix}</span>
           </div>
-          <span class="badge-gelal-tag"><i class="fa-solid fa-bag-shopping"></i> Gel-Al</span>
+          <span class="badge-gelal-tag">${badgeLabel}</span>
         </div>
       ` : `
         <div class="gelal-price-box">
           <span class="gelal-discounted-price">Günlük / Kg</span>
-          <span class="badge-gelal-tag"><i class="fa-solid fa-bag-shopping"></i> Gel-Al</span>
+          <span class="badge-gelal-tag"><i class="fa-solid fa-tag"></i> Gel Al'a Özel</span>
         </div>
       `;
 
@@ -462,7 +585,7 @@
                 >
                 <div class="dish-img-overlay"></div>
                 <div class="dish-badge-group">
-                  <span class="badge-pill badge-gelal-live"><i class="fa-solid fa-bag-shopping"></i> Gel-Al</span>
+                  <span class="badge-pill badge-gelal-live"><i class="fa-solid fa-tag"></i> %20 Gel-Al</span>
                   ${isSig ? `<span class="badge-pill badge-signature"><i class="fa-solid fa-crown"></i> Şefin İmzası</span>` : ''}
                   ${dish.badge && !isSig ? `<span class="badge-pill badge-cuisine">${dish.badge}</span>` : ''}
                 </div>
@@ -563,18 +686,22 @@
     if (modalCatTag) modalCatTag.textContent = catDisplayName;
 
     if (modalPriceWrap) {
-      const modalPriceStr = (dish.gelalPrice !== null && dish.gelalPrice !== undefined)
-        ? `${dish.gelalPrice.toLocaleString('tr-TR')} ₺${dish.unit === 'KG' ? ' / Kg' : ''}`
-        : null;
-      modalPriceWrap.innerHTML = modalPriceStr ? `
+      const unitSuffix = dish.unit === 'KG' ? ' / Kg' : '';
+      const hasPrice = (dish.gelalPrice !== null && dish.gelalPrice !== undefined);
+      const modalStrikes = (dish.strikePrices || []).map(p =>
+        `<span class="modal-original-price"><s>${p.toLocaleString('tr-TR')} ₺${unitSuffix}</s></span>`
+      ).join(' ');
+      const modalBadge = dish.fixedPrice ? 'Yılbaşı Özel Gel-Al Fiyatı' : "Gel Al'a Özel %20 İndirimli";
+      modalPriceWrap.innerHTML = hasPrice ? `
         <div class="modal-gelal-pricing">
-          <span class="modal-gelal-price">${modalPriceStr}</span>
-          <span class="modal-gelal-badge">Gel-Al Fiyatı</span>
+          ${modalStrikes}
+          <span class="modal-gelal-price">${dish.gelalPrice.toLocaleString('tr-TR')} ₺${unitSuffix}</span>
+          <span class="modal-gelal-badge">${modalBadge}</span>
         </div>
       ` : `
         <div class="modal-gelal-pricing">
           <span class="modal-gelal-price">Mevsim Fiyatı</span>
-          <span class="modal-gelal-badge">Gel-Al</span>
+          <span class="modal-gelal-badge">Gel Al'a Özel</span>
         </div>
       `;
     }
@@ -588,7 +715,8 @@
 
     // WhatsApp Sipariş Linki Hazırla
     if (modalBtnOrderWa) {
-      const priceText = dish.gelalPrice ? `${dish.gelalPrice.toLocaleString('tr-TR')} TL${dish.unit === 'KG' ? ' / Kg' : ''}` : 'Mevsim Fiyatı';
+      const unitSuffix = dish.unit === 'KG' ? ' / Kg' : '';
+      const priceText = dish.gelalPrice ? `${dish.gelalPrice.toLocaleString('tr-TR')} TL${unitSuffix} (%20 İndirimli)` : 'Mevsim Fiyatı';
       const orderMsg = `Merhaba Tuzla Balık Soyak! 🐟🛍️\nGel-Al Menünüzden şu lezzeti sipariş etmek istiyorum:\n\n*Ürün:* ${dish.name}\n*Gel-Al Fiyatı:* ${priceText}\n\nNe kadar sürede hazır olur? Bilgi alabilir miyim?`;
       modalBtnOrderWa.href = `https://wa.me/905306063517?text=${encodeURIComponent(orderMsg)}`;
     }

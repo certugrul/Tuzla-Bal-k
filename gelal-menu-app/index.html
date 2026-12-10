@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Tuzla Balık Soyak | Gel-Al Menüsü</title>
   <meta name="description" content="Tuzla Balık Soyak Gel-Al menüsü. Ekmek arası, aile boyu menüler, günlük Ege mezeleri ve taze mevsim balıkları.">
-  <meta name="theme-color" content="#1a2035">
+  <meta name="theme-color" content="#5c0d18">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Gel-Al Tuzla Balık">
@@ -22,9 +22,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261126_04">
+  <link rel="stylesheet" href="style.css?v=20261210_ny06">
 </head>
 <body>
+  <!-- Yılbaşı Kar Yağışı Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <div class="app-container">
     <!-- APP HEADER STICKY ANCHOR -->
@@ -52,13 +54,13 @@
     <!-- GEL-AL SPECIAL HERO BANNER -->
     <section class="app-hero-strip" id="hero">
       <div class="hero-strip-content">
-        <div class="gelal-promo-badge">
-          <i class="fa-solid fa-bag-shopping"></i> GEL-AL ÖZEL MENÜ
-        </div>
+        <button type="button" class="gelal-promo-badge" id="openNyPopupBtn" style="border:1px solid rgba(243,201,105,0.75); cursor:pointer;">
+          <i class="fa-regular fa-snowflake"></i> YILBAŞI ÖZEL MENÜLERİ GÖR &bull; %20 İNDİRİM
+        </button>
 
         <div class="hero-heading">
-          <h2>Restoran Lezzetleri, <em>Gel-Al Kolaylığıyla.</em></h2>
-          <p>Ekmek arası, aile boyu menüler, günlük Ege mezeleri ve taze mevsim balıklarını Tuzla Balık Soyak mutfağından <strong>gel-al olarak</strong> sipariş edebilirsiniz.</p>
+          <h2>Yılbaşı Sofranızda, <em>%20 Gel-Al İndirimiyle.</em></h2>
+          <p>Ekmek arası, aile boyu menüler, günlük Ege mezeleri ve taze mevsim balıklarını gelip teslim alımlarda <strong>%20 avantajlı fiyatlarla</strong> sipariş edebilirsiniz.</p>
         </div>
 
         <div class="search-filter-bar">
@@ -183,9 +185,81 @@
     </div>
   </div>
 
+  <!-- YILBAŞI ÖZEL GEL-AL MENÜLERİ POP-UP MODAL -->
+  <div class="ny-popup-backdrop" id="nyPopupBackdrop" role="dialog" aria-modal="true" aria-label="Yılbaşı Özel Gel-Al Menüleri">
+    <div class="ny-popup-card">
+      <button type="button" class="ny-popup-close" id="nyPopupCloseBtn" aria-label="Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="ny-popup-header">
+        <img src="../menu-app/images/tuzlabalikyazilogo.webp" alt="Tuzla Balık Soyak" class="ny-popup-logo" onerror="this.onerror=null; this.src='../menu-app/images/tuzlabalikyazilogo.png';">
+        <span class="ny-popup-eyebrow"><i class="fa-regular fa-snowflake"></i> MUTLU YILLAR <i class="fa-regular fa-snowflake"></i></span>
+        <h2 class="ny-popup-title">Yılbaşı Özel</h2>
+        <p class="ny-popup-subtitle">GEL-AL MENÜLERİ</p>
+      </div>
+
+      <div class="ny-popup-menus">
+        <!-- 1. Menü -->
+        <div class="ny-menu-row">
+          <div class="ny-menu-badge">1. Menü</div>
+          <div class="ny-menu-body">
+            <div class="ny-menu-desc">
+              <strong>Seçtiğiniz 4 Meze</strong>
+            </div>
+            <div class="ny-menu-prices">
+              <span class="ny-strike-pill"><s>1.050 TL</s></span>
+              <span class="ny-strike-pill"><s>840 TL</s></span>
+              <span class="ny-final-pill">790 TL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Menü -->
+        <div class="ny-menu-row">
+          <div class="ny-menu-badge">2. Menü</div>
+          <div class="ny-menu-body">
+            <div class="ny-menu-desc">
+              <strong>Seçtiğiniz 4 Meze</strong>
+              <span>+ 2 Ara Sıcak</span>
+            </div>
+            <div class="ny-menu-prices">
+              <span class="ny-strike-pill"><s>2.850 TL</s></span>
+              <span class="ny-strike-pill"><s>2.300 TL</s></span>
+              <span class="ny-final-pill">2.150 TL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Menü -->
+        <div class="ny-menu-row">
+          <div class="ny-menu-badge">3. Menü</div>
+          <div class="ny-menu-body">
+            <div class="ny-menu-desc">
+              <strong>Seçtiğiniz 4 Meze</strong>
+              <span>+ 2 Ara Sıcak + 2 Ana Yemek</span>
+            </div>
+            <div class="ny-menu-prices">
+              <span class="ny-strike-pill"><s>4.400 TL</s></span>
+              <span class="ny-strike-pill"><s>3.500 TL</s></span>
+              <span class="ny-final-pill">3.300 TL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ny-popup-footer">
+        <button type="button" class="ny-popup-explore-btn" id="nyPopupExploreBtn">
+          <i class="fa-regular fa-snowflake"></i>
+          <span>Yılbaşı Özel Kategorisini İncele</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Dedicated Gel-Al Menu Data -->
-  <script src="gelal-menu-data.js?v=20261210_01"></script>
+  <script src="gelal-menu-data.js?v=20261210_04"></script>
   <!-- Gel-Al App Logic -->
-  <script src="app.js?v=20261210_01"></script>
+  <script src="app.js?v=20261210_ny07"></script>
 </body>
 </html>

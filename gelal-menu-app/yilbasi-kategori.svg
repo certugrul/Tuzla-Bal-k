@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#b81b2f"/>
+      <stop offset="52%" stop-color="#6e0d1b"/>
+      <stop offset="100%" stop-color="#30040b"/>
+    </radialGradient>
+    <radialGradient id="goldOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff6d1"/>
+      <stop offset="45%" stop-color="#f3c969"/>
+      <stop offset="100%" stop-color="#9e6d14"/>
+    </radialGradient>
+    <radialGradient id="redOrb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff6b7a"/>
+      <stop offset="50%" stop-color="#c81d25"/>
+      <stop offset="100%" stop-color="#5c0810"/>
+    </radialGradient>
+    <radialGradient id="bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f3c969" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep Christmas Red Velvet Background -->
+  <rect width="800" height="450" fill="url(#bgGlow)"/>
+
+  <!-- Warm Golden Bokeh Lights -->
+  <circle cx="140" cy="110" r="65" fill="url(#bokeh)" opacity="0.55"/>
+  <circle cx="670" cy="120" r="80" fill="url(#bokeh)" opacity="0.5"/>
+  <circle cx="400" cy="210" r="145" fill="url(#bokeh)" opacity="0.38"/>
+  <circle cx="240" cy="310" r="55" fill="url(#bokeh)" opacity="0.4"/>
+  <circle cx="580" cy="300" r="60" fill="url(#bokeh)" opacity="0.42"/>
+  <circle cx="490" cy="90" r="35" fill="url(#bokeh)" opacity="0.6"/>
+  <circle cx="300" cy="130" r="28" fill="url(#bokeh)" opacity="0.55"/>
+
+  <!-- Pine Branches Top Left -->
+  <g stroke="#184d2c" stroke-linecap="round">
+    <path d="M-10,15 Q90,35 190,10" stroke-width="10" fill="none"/>
+    <path d="M20,25 L5,60 M45,28 L35,72 M75,30 L72,76 M105,28 L112,72 M138,24 L152,65 M168,16 L185,52" stroke-width="5" stroke="#22683b"/>
+    <path d="M10,20 L35,55 M55,26 L88,65 M95,28 L130,62 M135,20 L165,48" stroke-width="3.5" stroke="#2f854d"/>
+  </g>
+
+  <!-- Pine Branches Top Right -->
+  <g stroke="#184d2c" stroke-linecap="round">
+    <path d="M810,15 Q710,35 610,10" stroke-width="10" fill="none"/>
+    <path d="M780,25 L795,60 M755,28 L765,72 M725,30 L728,76 M695,28 L688,72 M662,24 L648,65 M632,16 L615,52" stroke-width="5" stroke="#22683b"/>
+    <path d="M790,20 L765,55 M745,26 L712,65 M705,28 L670,62 M665,20 L635,48" stroke-width="3.5" stroke="#2f854d"/>
+  </g>
+
+  <!-- Red Holly Berries -->
+  <g fill="#e6192e" stroke="#ff99a2" stroke-width="0.8">
+    <circle cx="62" cy="42" r="7"/>
+    <circle cx="76" cy="46" r="6.5"/>
+    <circle cx="68" cy="54" r="6"/>
+    <circle cx="738" cy="42" r="7"/>
+    <circle cx="724" cy="46" r="6.5"/>
+    <circle cx="732" cy="54" r="6"/>
+  </g>
+
+  <!-- Hanging Ornaments -->
+  <line x1="155" y1="0" x2="155" y2="115" stroke="#f3c969" stroke-width="2"/>
+  <rect x="147" y="110" width="16" height="10" rx="3" fill="#f3c969"/>
+  <circle cx="155" cy="155" r="38" fill="url(#goldOrb)" stroke="#fff3c4" stroke-width="1.5"/>
+
+  <line x1="645" y1="0" x2="645" y2="100" stroke="#f3c969" stroke-width="2"/>
+  <rect x="637" y="95" width="16" height="10" rx="3" fill="#f3c969"/>
+  <circle cx="645" cy="142" r="42" fill="url(#redOrb)" stroke="#f3c969" stroke-width="2"/>
+
+  <!-- Center Golden Snowflake Emblem -->
+  <g transform="translate(400,220)" stroke="#fff0c2" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="0" r="88" stroke="#f3c969" stroke-width="1.5" stroke-dasharray="5 6" opacity="0.75"/>
+    <g stroke-width="5">
+      <line x1="0" y1="-72" x2="0" y2="72"/>
+      <line x1="-62" y1="-36" x2="62" y2="36"/>
+      <line x1="-62" y1="36" x2="62" y2="-36"/>
+    </g>
+    <g stroke-width="3.2" stroke="#f3c969">
+      <path d="M-16,-48 L0,-32 L16,-48 M-16,48 L0,32 L16,48"/>
+      <path d="M-49,-10 L-28,-16 L-34,-37 M49,10 L28,16 L34,37"/>
+      <path d="M-34,37 L-28,16 L-49,10 M34,-37 L28,-16 L49,-10"/>
+    </g>
+    <circle cx="0" cy="0" r="14" fill="url(#goldOrb)" stroke="#fffaf0" stroke-width="2"/>
+  </g>
+
+  <!-- Soft Falling Snowflakes -->
+  <g fill="#fffaf5">
+    <circle cx="95" cy="240" r="3.5" opacity="0.75"/>
+    <circle cx="220" cy="180" r="2.5" opacity="0.65"/>
+    <circle cx="290" cy="95" r="4" opacity="0.8"/>
+    <circle cx="515" cy="145" r="3.5" opacity="0.7"/>
+    <circle cx="560" cy="240" r="2.8" opacity="0.6"/>
+    <circle cx="710" cy="270" r="4" opacity="0.75"/>
+    <circle cx="135" cy="350" r="3" opacity="0.65"/>
+    <circle cx="330" cy="365" r="3.5" opacity="0.7"/>
+    <circle cx="475" cy="345" r="2.5" opacity="0.6"/>
+    <circle cx="635" cy="360" r="3.5" opacity="0.75"/>
+    <circle cx="400" cy="70" r="3" opacity="0.8"/>
+    <circle cx="255" cy="285" r="2.2" opacity="0.55"/>
+    <circle cx="535" cy="295" r="2.2" opacity="0.55"/>
+  </g>
+</svg>
