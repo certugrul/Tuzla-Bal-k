@@ -979,11 +979,27 @@ const server = http.createServer(async (req, res) => {
   if (fs.existsSync(filePath)) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    const isImmutableMedia = ['.webp', '.png', '.jpg', '.jpeg', '.svg', '.ico', '.woff2', '.woff'].includes(ext);
+    const isStaticAsset = ['.css', '.js'].includes(ext);
+    const cacheControl = isImmutableMedia
+      ? 'public, max-age=2592000, stale-while-revalidate=86400'
+      : isStaticAsset
+        ? 'public, max-age=86400, stale-while-revalidate=3600'
+        : 'public, max-age=0, must-revalidate';
+
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl,
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin'
+    });
     res.end(fs.readFileSync(filePath));
   } else {
     const page404 = path.join(BASE_DIR, '404.html');
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
     if (fs.existsSync(page404)) {
       res.end(fs.readFileSync(page404));
     } else {

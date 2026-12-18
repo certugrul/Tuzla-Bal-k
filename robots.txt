@@ -3,6 +3,8 @@ Allow: /
 Allow: /menu-app/
 Allow: /gelal-menu-app/
 Disallow: /admin.html
+Disallow: /anket.html
+Disallow: /404.html
 Disallow: /api/
 
 # AI Search & LLM Crawlers
